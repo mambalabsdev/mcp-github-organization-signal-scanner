@@ -1,11 +1,11 @@
 {
   "_provenance": {
     "actorId": "ahF8RRpv5mzPao5CN",
-    "buildId": "hhL2X2tUcmTaLS3kD",
-    "buildNumber": "0.2.7",
-    "readAt": "2026-10-05T15:41:18.439Z"
+    "buildId": "Ut6P0j9ic9LmQeV2Q",
+    "buildNumber": "0.2.17",
+    "readAt": "2026-11-29T10:15:31.260Z"
   },
-  "title": "GitHub Organization Signal Scanner - Domain to Org Input",
+  "title": "GitHub Organization Signal Scanner Input",
   "description": "Give a company domain. Returns the company GitHub organization plus repository and activity signals in one flat row. Runs without a token at 60 requests per hour; add your own GitHub token for 5,000. Free Apify plan users get 1000 results per calendar month, reset monthly. Upgrade to any paid Apify plan for unlimited use: https://apify.com/pricing?fpr=mamba",
   "type": "object",
   "schemaVersion": 1,
@@ -16,6 +16,13 @@
       "description": "Bare company domain, for example stripe.com. This is the only required input and it is the join key for every other actor in the fleet.",
       "editor": "textfield",
       "prefill": "stripe.com"
+    },
+    "company_domains": {
+      "title": "Company Domains (batch)",
+      "type": "array",
+      "description": "Optional. A list of bare company domains, one per line, for example stripe.com. Each domain becomes its own row, so a list of 500 is one run and one start charge instead of 500. Per company fields above (name, handle, ids) apply only to the single Company Domain row, never to the list.",
+      "editor": "stringList",
+      "default": []
     },
     "company_name": {
       "title": "Company Name",
@@ -102,14 +109,14 @@
     "githubToken": {
       "title": "GitHub Token",
       "type": "string",
-      "description": "YOUR OWN GitHub personal access token, free to create at github.com/settings/tokens with no scopes at all for public data. OPTIONAL: without it the actor runs at GitHub 60 requests per hour, which is enough for a handful of companies and not enough for a list. With it the limit is 5,000 per hour. It is marked secret, so the value never renders on this page.",
+      "description": "YOUR OWN GitHub personal access token, free to create at github.com/settings/tokens with no scopes at all for public data. OPTIONAL: without it the actor runs at GitHub 60 requests per hour, which is enough for a handful of companies and not enough for a list. With it the limit is 5,000 per hour. It is marked secret, so the value never renders on this page. This actor never uses a token of its own.",
       "editor": "textfield",
       "isSecret": true
     },
     "skipCache": {
       "title": "Skip Cache",
       "type": "string",
-      "description": "When \"false\" (default) a successful lookup is cached for seven days and reused, which costs you nothing on a repeated run. Set \"true\" to force a fresh fetch. Sent as a string for Clay compatibility.",
+      "description": "When \"false\" (default) repeat lookups inside seven days are served from cache; a cached row is still charged the same events as a fresh one: `company-checked`, plus `org-resolved` and `repo-signals-extracted` when the row carries them. Set \"true\" to force a fresh fetch. Sent as a string for Clay compatibility.",
       "editor": "select",
       "enum": [
         "false",
@@ -121,18 +128,18 @@
       ],
       "default": "false"
     },
-    "source_tag": {
-      "title": "Source Tag",
-      "type": "string",
-      "description": "Internal attribution tag set by Mamba Labs on published task examples. Not required, and nothing depends on it. Leave it empty.",
-      "editor": "textfield"
-    },
     "max_charge_usd": {
       "title": "Maximum charge for this run (USD)",
       "type": "number",
       "description": "Optional. The run stops before its event charges pass this amount, for example 2.50. Every row already charged is kept. Leave empty for no cap beyond the maximum cost per run you set in Apify, which is also honored.",
       "editor": "number",
       "minimum": 0
+    },
+    "source_tag": {
+      "title": "Source Tag",
+      "type": "string",
+      "description": "Internal attribution tag set by Mamba Labs on published task examples. Not required, and nothing depends on it. Leave it empty.",
+      "editor": "hidden"
     }
   }
 }
