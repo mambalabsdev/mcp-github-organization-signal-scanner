@@ -1,0 +1,48 @@
+{
+  "name": "mamba-github-organization-signal-scanner",
+  "displayName": "GitHub Organization Signal Scanner",
+  "version": "1.2.2",
+  "description": "MCP server for the Mamba Labs GitHub Organization Signal Scanner actor on Apify. Resolve a company domain to its GitHub organization with repo, language and activity signals.",
+  "author": {
+    "name": "Mamba Labs",
+    "email": "labs@mambamindsetgrowth.com",
+    "url": "https://mambabuilt.com"
+  },
+  "homepage": "https://mambabuilt.com/servers/github-organization-signal-scanner",
+  "repository": "https://github.com/mambalabsdev/mcp-github-organization-signal-scanner",
+  "license": "MIT",
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "github",
+    "developer-tools",
+    "open-source",
+    "technographics",
+    "apify",
+    "clay"
+  ],
+  "icon": "./logo.png",
+  "documentationUrl": "https://mambabuilt.com/servers/github-organization-signal-scanner",
+  "supportUrl": "https://github.com/mambalabsdev/mcp-github-organization-signal-scanner/issues",
+  "userConfig": {
+    "apify_token": {
+      "type": "string",
+      "title": "Apify API token",
+      "description": "Apify API token from https://console.apify.com/account/integrations",
+      "sensitive": true,
+      "required": true
+    }
+  },
+  "mcpServers": {
+    "mamba-github-organization-signal-scanner": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@mambalabsdev/mcp-github-organization-signal-scanner@1.2.2"
+      ],
+      "env": {
+        "APIFY_TOKEN": "${user_config.apify_token}"
+      }
+    }
+  }
+}
