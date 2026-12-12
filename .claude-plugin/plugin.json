@@ -1,7 +1,7 @@
 {
   "name": "mamba-github-organization-signal-scanner",
   "displayName": "GitHub Organization Signal Scanner",
-  "version": "1.2.2",
+  "version": "1.2.4",
   "description": "MCP server for the Mamba Labs GitHub Organization Signal Scanner actor on Apify. Resolve a company domain to its GitHub organization with repo, language and activity signals.",
   "author": {
     "name": "Mamba Labs",
@@ -38,7 +38,7 @@
       "command": "npx",
       "args": [
         "-y",
-        "@mambalabsdev/mcp-github-organization-signal-scanner@1.2.2"
+        "@mambalabsdev/mcp-github-organization-signal-scanner@1.2.4"
       ],
       "env": {
         "APIFY_TOKEN": "${user_config.apify_token}"
